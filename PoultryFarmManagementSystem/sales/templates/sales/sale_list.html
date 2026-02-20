@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sale List</title>
+
+  <style>
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #0d6efd;
+      margin-bottom: 20px;
+    }
+
+    /* Card */
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table th, table td {
+      border: 1px solid #dee2e6;
+      padding: 10px;
+      text-align: center;
+    }
+
+    table th {
+      background-color: #343a40;
+      color: #fff;
+    }
+
+    table tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    table tr:hover {
+      background-color: #e9ecef;
+    }
+
+    /* Action buttons */
+    .action a {
+      text-decoration: none;
+      padding: 5px 10px;
+      margin: 0 3px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      color: #fff;
+    }
+
+    .edit {
+      background-color: #0d6efd;
+    }
+
+    .delete {
+      background-color: #dc3545;
+    }
+
+    .edit:hover {
+      background-color: #0b5ed7;
+    }
+
+    .delete:hover {
+      background-color: #bb2d3b;
+    }
+
+    /* Links */
+    p {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    p a {
+      color: #0d6efd;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    p a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Sale List</h1>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Serial No</th>
+            <th>Shop Name</th>
+            <th>Owner Name</th>
+            <th>Weight (KG)</th>
+            <th>Quantity</th>
+            <th>Amount</th>
+            <th>Payment</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for data in salelist %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ data.shopname|title }}</td>
+            <td>{{ data.ownername }}</td>
+            <td>{{ data.weight }}</td>
+            <td>{{ data.quentity }}</td>
+            <td>{{ data.amount }}</td>
+            <td>{{ data.payment|title }}</td>
+            <td class="action">
+              <a href="#" class="edit">Edit</a>
+              <a href="#" class="delete">Delete</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="8" style="color:#6c757d;">No sale records found</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <p>Back to Sale <a href="{% url 'sale_add' %}">Click</a></p>
+  </div>
+
+</body>
+</html>

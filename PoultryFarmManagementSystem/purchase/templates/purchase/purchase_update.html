@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase Page</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Container */
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    /* Heading */
+    h1 {
+      text-align: center;
+      color: #0d6efd;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    /* Form Card */
+    form {
+      background: #fff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background: #198754;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1em;
+    }
+
+    button:hover {
+      background: #157347;
+    }
+
+    /* Back link */
+    p {
+      text-align: center;
+      margin-top: 15px;
+      color: #6c757d;
+    }
+
+    p a {
+      color: #0d6efd;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    p a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <form action="" method="post">
+      {% csrf_token %}
+      <h1>Purchase Update Page</h1>
+
+      <label>Purchase Date and Time</label>
+      <input type="datetime-local" name="purchasedate"  value={{purchase.purchasedate}} required>
+
+      <label>Farm Name</label>
+      <input type="text" name="farmname" value="{{purchase.farmname}}" required>
+
+      <label>Farm Contact</label>
+      <input type="number" name="farmcontact" value="{{purchase.farmcontact}}" required>
+
+      <label>Chicken Type</label>
+      <select name="chickentype" value="{{purchase.chickentype}}" required>
+        <option value="Saguna">Saguna</option>
+        <option value="Baramati Agro">Baramati Agro</option>
+      </select>
+
+      <label>Quantity</label>
+      <input type="number" name="quentity" value="{{purchase.quentity}}" required>
+
+      <label>Weight (kg)</label>
+      <input type="number" name="weight" value={{purchase.weight}} required>
+
+      <label>Total Amount</label>
+      <input type="number" name="totalamount" value={{purchase.totalamount}}  required>
+
+      <label>Amount Status</label>
+      <select name="amountstatus" value="{{purchase.amountstatus}}" required>
+        <option value="Paid">Paid</option>
+        <option value="Due">Due</option>
+      </select>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <p>Back to <a href="{% url 'home' %}">Home</a></p>
+  </div>
+
+</body>
+</html>

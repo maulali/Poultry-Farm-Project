@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dealer Add Page</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Container */
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    /* Heading */
+    h1 {
+      text-align: center;
+      color: #0d6efd;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    /* Form Card */
+    form {
+      background: #fff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background: #198754;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1em;
+    }
+
+    button:hover {
+      background: #157347;
+    }
+
+    /* Back link */
+    p {
+      text-align: center;
+      margin-top: 15px;
+      color: #6c757d;
+    }
+
+    p a {
+      color: #0d6efd;
+      text-decoration: none;
+      font-weight: bold;
+      margin-left: 5px;
+    }
+
+    p a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>This is Update Page</h1>
+    <form action="" method="POST">
+      {% csrf_token %}
+
+      <label>Dealer Name</label>
+      <input type="text" name="dealername" value={{dealerdata.dealername}} required>
+
+      <label>Farm Name</label>
+      <input type="text" name="farmname" value={{dealerdata.farmname}} required>
+
+      <label>Contact No</label>
+      <input type="text" name="contact" value='{{dealerdata.contact}}' required>
+
+      <label>Address</label>
+      <input type="text" name="address" value='{{dealerdata.address}}' required>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <p>Back to home <a href="{% url 'home' %}">Click</a></p>
+  </div>
+
+</body>
+</html>

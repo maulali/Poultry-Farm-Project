@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase History</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1300px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    /* Headings */
+    .heading {
+      text-align: center;
+      color: #0d6efd;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .sub-heading {
+      text-align: center;
+      color: #6c757d;
+      margin-bottom: 20px;
+    }
+
+    /* Card */
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+    .card-body {
+      overflow-x: auto;
+    }
+
+    /* Table */
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .table th, .table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    .table th {
+      background: #343a40;
+      color: #fff;
+    }
+    .table tr:nth-child(even) {
+      background: #f2f2f2;
+    }
+    .table tr:hover {
+      background: #e9ecef;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 5px 10px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.9em;
+      font-weight: bold;
+    }
+    .btn-warning {
+      background: #ffc107;
+      color: #000;
+    }
+    .btn-warning:hover {
+      background: #e0a800;
+    }
+    .btn-danger {
+      background: #dc3545;
+      color: #fff;
+    }
+    .btn-danger:hover {
+      background: #bb2d3b;
+    }
+
+    /* Badge */
+    .badge {
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 0.85em;
+      font-weight: bold;
+    }
+    .badge-success {
+      background: #198754;
+      color: #fff;
+    }
+    .badge-danger {
+      background: #dc3545;
+      color: #fff;
+    }
+
+    /* No records */
+    .no-records {
+      text-align: center;
+      color: #6c757d;
+      font-style: italic;
+    }
+
+    /* Links */
+    .link {
+      color: #0d6efd;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+    .mt-3 {
+      margin-top: 15px;
+    }
+    .mb-4 {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Page Heading -->
+    <div class="text-center mb-4">
+      <h1 class="heading">Purchase History 📜</h1>
+      <p class="sub-heading">View and manage all past purchases</p>
+    </div>
+
+    <!-- Purchase History Table -->
+    <div class="card">
+      <div class="card-body">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Purchase D/T</th>
+              <th>Farm Name</th>
+              <th>Farm Contact</th>
+              <th>Chicken Type</th>
+              <th>Quantity</th>
+              <th>Weight (kg)</th>
+              <th>Amount (₹)</th>
+              <th>Amount Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for data in purchasedata %}
+            <tr>
+              <td>{{ data.purchasedate }}</td>
+              <td>{{ data.farmname }}</td>
+              <td>{{ data.farmcontact }}</td>
+              <td>{{ data.chickentype }}</td>
+              <td>{{ data.quentity }}</td>
+              <td>{{ data.weight }}</td>
+              <td>{{ data.totalamount }}</td>
+              <td>
+                {% if data.amountstatus == "Paid" %}
+                  <span class="badge badge-success">Paid</span>
+                {% else %}
+                  <span class="badge badge-danger">Due</span>
+                {% endif %}
+              </td>
+              <td class="text-center">
+                <a href="{% url 'purchase_update' data.id %}" class="btn btn-warning">Update</a>
+                <a href="{% url 'purchase_delete' data.id %}" class="btn btn-danger">Delete</a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="9" class="no-records">No purchase records found</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Back to Purchase Page -->
+    <div class="text-center mt-3">
+      <p class="sub-heading">
+        Back to <a href="{% url 'purchase_add' %}" class="link">Purchase Page</a>
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>

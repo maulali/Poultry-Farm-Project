@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" 
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm">
+      <div class="container-fluid">
+        <!-- Brand -->
+        <a class="navbar-brand fw-bold" href="#">KK_Poultry_Farm 🐔</a>
+
+        <!-- Toggler -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" 
+                aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Links -->
+        <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            
+            <!-- Dealer -->
+            <li class="nav-item dropdown">
+              <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown">Dealer</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{% url 'dealer_add' %}">Add Dealer</a></li>
+                <li><a class="dropdown-item" href="{% url 'dealer_list' %}">Dealer List</a></li>
+              </ul>
+            </li>
+
+            <!-- Purchase -->
+            <li class="nav-item dropdown">
+              <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown">Purchase</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{% url 'purchase_add' %}">New Purchase</a></li>
+                <li><a class="dropdown-item" href="{% url 'purchase_list' %}">Purchase History</a></li>
+              </ul>
+            </li>
+
+            <!-- Reports -->
+            <li class="nav-item dropdown">
+              <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown">Reports</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Sales Report</a></li>
+                <li><a class="dropdown-item" href="#">Stock Report</a></li>
+              </ul>
+            </li>
+
+            <!-- Sales -->
+            <li class="nav-item dropdown">
+              <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown">Sales</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{% url 'sale_add' %}">New Sale</a></li>
+                <li><a class="dropdown-item" href="{% url 'sale_list' %}">Sales History</a></li>
+              </ul>
+            </li>
+
+            <!-- Shops -->
+            <li class="nav-item dropdown">
+              <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown">Shops</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{% url 'shop_add' %}">Add New Shop</a></li>
+                <li><a class="dropdown-item" href="{% url 'shop_list' %}">Shops List</a></li>
+              </ul>
+            </li>
+
+            <!-- Stock -->
+            <li class="nav-item dropdown">
+              <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown">Stock</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{% url 'stock_dashboard' %}">View Stock</a></li>
+              </ul>
+            </li>
+          </ul>
+
+          <!-- Logout Button -->
+          <div class="d-flex">
+            <a class="btn btn-outline-danger" href="{% url 'login' %}">Logout</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    
+
+    <!-- Color Carousel Start -->
+<div id="colorCarousel"
+     class="carousel slide mt-3"
+     data-bs-ride="carousel"
+     data-bs-interval="3000"
+     data-bs-pause="hover">
+
+  <!-- Indicators -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#colorCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#colorCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#colorCarousel" data-bs-slide-to="2"></button>
+  </div>
+
+  <div class="carousel-inner text-white text-center">
+
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+      <div class="d-flex align-items-center justify-content-center"
+           style="height:350px; background:linear-gradient(135deg,#198754,#20c997);">
+        <div>
+          <h2>KK Poultry Farm</h2>
+          <p>Fresh • Healthy • Reliable</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+      <div class="d-flex align-items-center justify-content-center"
+           style="height:350px; background:linear-gradient(135deg,#0d6efd,#6f42c1);">
+        <div>
+          <h2>Smart Dashboard</h2>
+          <p>Purchase • Sales • Stock Management</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carousel-item">
+      <div class="d-flex align-items-center justify-content-center"
+           style="height:350px; background:linear-gradient(135deg,#fd7e14,#dc3545);">
+        <div>
+          <h2>Grow Your Business</h2>
+          <p>Track dealers & shops easily</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controls (Manual Click) -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#colorCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#colorCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+
+</div>
+<!-- Color Carousel End -->
+
+ 
+
+
+<!-- Dashboard Content Start -->
+<div class="container my-5">
+
+  <!-- Section 1 : Overview Cards -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="card shadow border-0 h-100">
+        <div class="card-body">
+          <h5 class="card-title text-success">🐔 Total Stock</h5>
+          <h2 class="fw-bold">1,250</h2>
+          <p class="text-muted mb-0">Live birds available</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow border-start border-5 border-primary h-100">
+        <div class="card-body">
+          <h5 class="card-title">💰 Today Sales</h5>
+          <h2 class="fw-bold">₹ 18,500</h2>
+          <p class="text-muted mb-0">Updated just now</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm bg-dark text-white h-100">
+        <div class="card-body">
+          <h5 class="card-title">📦 Purchases</h5>
+          <h2 class="fw-bold">32</h2>
+          <p class="mb-0">This week entries</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2 : Dealer & Shop Info -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-6">
+      <div class="p-4 rounded shadow-sm"
+           style="background:linear-gradient(135deg,#6f42c1,#0d6efd); color:white;">
+        <h4>🤝 Dealers</h4>
+        <p class="mb-1">Active Dealers: <strong>14</strong></p>
+        <p class="mb-0">Pending Payments: ₹ 7,200</p>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="p-4 rounded shadow"
+           style="background:#f8f9fa;">
+        <h4 class="text-danger">🏪 Shops</h4>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">Registered Shops: <strong>21</strong></li>
+          <li class="list-group-item">Active Today: <strong>9</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3 : Report Cards (Different UI) -->
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card text-center border-0 shadow-lg">
+        <div class="card-header bg-success text-white">
+          Sales Report
+        </div>
+        <div class="card-body">
+          <p>Monthly sales summary</p>
+          <a href="#" class="btn btn-success btn-sm">View Report</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card text-center border border-warning shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title text-warning">Stock Report</h5>
+          <p>Current stock status</p>
+          <a href="#" class="btn btn-outline-warning btn-sm">Check Stock</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm"
+           style="background:linear-gradient(135deg,#fd7e14,#dc3545); color:white;">
+        <div class="card-body">
+          <h5 class="card-title">Profit Overview</h5>
+          <p>Estimated monthly profit</p>
+          <h4 class="fw-bold">₹ 1,12,000</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- Dashboard Content End -->
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
+
+

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Shops</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      color:#2c3e50;
+    }
+
+    .container{
+      max-width:600px;
+      margin:60px auto;
+      padding:20px;
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:25px;
+      letter-spacing:1px;
+      color:#2c3e50;
+    }
+
+    /* Card Style */
+    form{
+      background:#ffffff;
+      padding:30px;
+      border-radius:15px;
+      box-shadow:0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    label{
+      font-weight:600;
+      display:block;
+      margin-bottom:6px;
+      color:#555;
+    }
+
+    input{
+      width:100%;
+      padding:10px;
+      margin-bottom:16px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      outline:none;
+      transition:0.3s;
+    }
+
+    input:focus{
+      border-color:#3498db;
+      box-shadow:0 0 6px rgba(52,152,219,0.4);
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:25px;
+      background: linear-gradient(135deg, #36d1dc, #5b86e5);
+      color:white;
+      font-size:16px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:translateY(-2px);
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .links{
+      text-align:center;
+      margin-top:20px;
+    }
+
+    .links p{
+      margin:8px 0;
+    }
+
+    .links a{
+      text-decoration:none;
+      padding:8px 22px;
+      background:#2c3e50;
+      color:white;
+      border-radius:20px;
+      transition:0.3s;
+      font-size:14px;
+    }
+
+    .links a:hover{
+      background:#000;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🏪 Add Shop</h1>
+
+    <form action="" method="post">
+      {% csrf_token %}
+
+      <label>Shop Name</label>
+      <input type="text" name="shopname" required>
+
+      <label>Shop Number</label>
+      <input type="number" name="shopno" required>
+
+      <label>Shop Owner Name</label>
+      <input type="text" name="shopownername" required>
+
+      <label>Shop Owner Aadhaar No</label>
+      <input type="number" name="addharno" required>
+
+      <label>Shop Owner Contact</label>
+      <input type="number" name="ownercontact" required>
+
+      <label>Shop Address</label>
+      <input type="text" name="shopaddress" required>
+
+      <button type="submit">Save Shop</button>
+    </form>
+
+    <div class="links">
+      <p><a href="{% url 'home' %}">Home</a></p>
+      <p><a href="{% url 'shop_list' %}">Shop List</a></p>
+    </div>
+  </div>
+
+</body>
+</html>
